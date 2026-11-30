@@ -1,65 +1,64 @@
 [![dotenvx](https://dotenvx.com/banner.png?v2)](https://dotenvx.com)
 
-*A secure dotenv*–from the creator of [`dotenv`](https://github.com/motdotla/dotenv).
+*The secure dotenv*–from the creator of [`dotenv`](https://github.com/motdotla/dotenv).
 
 * Encrypt
 * Commit
 * Ship
 
-[Install](https://dotenvx.com/docs/install) · [Quickstart](https://dotenvx.com/docs/quickstart)
+[Packagist](https://packagist.org/packages/dotenvx/phpdotenvx) · [Quickstart](#quickstart) · [Changelog](https://github.com/dotenvx/phpdotenvx/blob/main/CHANGELOG.md)
 
 ## Quickstart
 
-Install [PIE](https://php.github.io/pie/#installing-pie) first.
+In your project directory, install the native extension with [PIE](https://php.github.io/pie/#installing-pie) and the PHP package with Composer. Prebuilt extensions are available for non-thread-safe PHP 8.1–8.5 on macOS and glibc Linux, on x86-64 and ARM64.
 
 ```sh
 pie install dotenvx/phpdotenvx-ext
 composer require dotenvx/phpdotenvx
 ```
 
-`index.php`
+Create these two files in the same directory.
+
+```dotenv
+# .env
+HELLO=World
+```
 
 ```php
 <?php
-
+// index.php
 require __DIR__ . '/vendor/autoload.php';
 
-Dotenvx\Dotenvx::createImmutable(__DIR__)->safeLoad();
-
+Dotenvx\Dotenvx::createImmutable()->load();
 echo 'Hello ' . getenv('HELLO') . PHP_EOL;
 ```
 
-&nbsp;
+Run `php index.php`. The script prints `Hello World`.
 
-## Usage
+## Loading files
 
-*Install* dotenvx.
+`createImmutable()` preserves existing variables. Use `createMutable()` to overwrite them. `load()` returns the injected values and makes them available through `getenv()`, `$_ENV`, and `$_SERVER`. Use `load(strict: true)` to raise on loading errors, or `safeLoad()` when a missing file is expected.
 
-```sh
-$ curl -sfS https://dotenvx.sh | sh
-◈ installed (2.38.2:/usr/local/bin/dotenvx)
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+Dotenvx\Dotenvx::createImmutable(__DIR__ . '/.env.production')->load(strict: true);
 ```
 
-*Encrypt* your secrets in `.env` files. The values become ciphertext and only your private key can unlock them.
+An explicit path takes precedence. With the default settings and no path argument, the SDK checks `DOTENV_FILE`, then `DOTENV_PATH`, then looks for files named by exported private keys (for example, `DOTENV_PRIVATE_KEY_PRODUCTION` selects `.env.production`). Otherwise it loads `.env` from the working directory.
+
+## Encrypt and deploy
+
+With the [dotenvx CLI](https://dotenvx.com/docs/install) installed, run this in the example project to encrypt the values in `.env`.
 
 ```sh
-$ dotenvx encrypt
-◈ encrypted .env (039 BCA) via .env.keys ⛉
+dotenvx encrypt
 ```
 
-*Commit* your encrypted `.env` files with your code. It's safe. Now you can securely share secrets through git.
+Commit the encrypted `.env` with your code. Keep the generated `.env.keys` file out of version control. In production, set `DOTENV_PRIVATE_KEY` in your deployment environment using the value from `.env.keys`.
 
-```sh
-$ git add .env
-$ git commit -m "encrypt .env"
-```
-
-*Ship* your code and secrets together. Dotenvx uses your private key to decrypt and inject your secrets just-in-time to your code.
-
-```sh
-$ php index.php
-⟐ injected env (2) from .env (039 BCA) via .env.keys ⛉
-```
+Run `php index.php` again. The SDK decrypts `HELLO` at runtime and the script still prints `Hello World`.
 
 &nbsp;
 
