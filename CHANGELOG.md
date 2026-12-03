@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add built-in ML-KEM-768/AES-256-GCM envelope support through the shared primitives and SDK, including Base64 public keys and private seeds.
+
 ## 1.1.7 (2026-11-30)
 
 - Accept Classic private keys with v3 public keys and ciphertext, and v3 private keys with Classic ciphertext.
