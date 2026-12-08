@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.1.10 (2026-12-08)
+
+- Add `exec:` and `expand:` arguments to `load()`. `expand` stays on by default; `DOTENV_EXPAND=false` and Dotenv.toml `expand = false` also turn it off.
+
+- BREAKING: `$(...)` command substitution is off by default. Pass `exec: true`, set `DOTENV_EXEC=true`, or add `exec = true` to Dotenv.toml.
+
+- Treat command substitution output as text, escape command substitution with `\$(`, and use environment variables that are already set exactly as given.
+
 ## 1.1.9 (2026-12-06)
 
 - Use `dotenvx sdk resolve` for delegated key resolution, with compatibility for older CLIs.

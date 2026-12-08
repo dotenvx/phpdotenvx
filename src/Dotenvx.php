@@ -52,7 +52,9 @@ class Dotenvx
         ?string $convention = null,
         ?string $environment = null,
         ?array $keyFiles = null,
-        bool $resolveReferences = false
+        bool $resolveReferences = false,
+        ?bool $exec = null,
+        ?bool $expand = null
     ): array {
         if (!function_exists('dotenvx_native_load_env')) {
             throw new RuntimeException('Load the phpdotenvx extension to use phpdotenvx.');
@@ -86,6 +88,8 @@ class Dotenvx
             'key_files' => $keyFiles === null ? null : array_values($keyFiles),
             'adjacent_keys' => true,
             'resolve_references' => $resolveReferences,
+            'exec' => $exec,
+            'expand' => $expand,
         ];
         $result = json_decode(
             \dotenvx_native_load_env(json_encode($options, JSON_THROW_ON_ERROR)),

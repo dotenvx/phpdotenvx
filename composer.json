@@ -1,6 +1,6 @@
 {
   "name": "dotenvx/phpdotenvx",
-  "description": "the secure dotenv—from the creator of `dotenv`",
+  "description": "Secure Dotenv—from the creator of `dotenv`",
   "keywords": [
     "env",
     "dotenv",
